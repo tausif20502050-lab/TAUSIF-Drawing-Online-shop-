@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f85606">
+<meta name="description" content="বাংলা অনলাইন শপ — পণ্য দেখুন, কার্টে যোগ করুন ও WhatsApp-এ অর্ডার করুন।">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/shop-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>আমার অনলাইন শপ</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-main">
+    <button class="menu-button" id="menuToggle" aria-label="মেনু">☰</button>
+    <a class="brand" href="index.html"><img id="brandLogo" src="assets/shop-icon.svg" alt=""><span id="shopName">আমার অনলাইন শপ</span></a>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="পণ্য খুঁজুন..." aria-label="পণ্য খুঁজুন"></label>
+    <button class="cart-button" id="openCart">🛒 <span>কার্ট</span><b id="cartCount">০</b></button>
+  </div>
+  <nav class="categories" id="categories">
+    <a href="#products" data-category="সব">সব পণ্য</a>
+    <a href="#products" data-category="শাড়ি">শাড়ি</a>
+    <a href="#products" data-category="পোশাক">পোশাক</a>
+    <a href="#products" data-category="অ্যাক্সেসরিজ">অ্যাক্সেসরিজ</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <img id="bannerImage" src="assets/banner-placeholder.svg" alt="শপ ব্যানার">
+  <div class="banner-copy"><span class="pill">নতুন কালেকশন</span><h1>পছন্দের পণ্য<br>সাশ্রয়ী দামে</h1><p>সহজে পছন্দ করুন, কার্টে যোগ করুন, অর্ডার করুন।</p><a href="#products" class="banner-cta">শপিং শুরু করুন →</a></div>
+</section>
+
+<main>
+  <section class="profile-strip">
+    <img id="profileImage" src="assets/profile-placeholder.svg" alt="শপ প্রোফাইল">
+    <div><strong id="profileShopName">আমার অনলাইন শপ</strong><p>আপনার পছন্দের অনলাইন শপ</p></div>
+    <div class="profile-spacer"></div><span class="trust">✓ সহজ অর্ডার</span>
+  </section>
+
+  <section class="section-head" id="products"><div><span class="section-kicker">SHOP COLLECTION</span><h2>জনপ্রিয় পণ্য</h2></div><span id="productCount" class="muted"></span></section>
+  <div id="productGrid" class="product-grid"></div>
+  <div id="noResults" class="no-results" hidden>এই নামে কোনো পণ্য পাওয়া যায়নি।</div>
+
+  <section class="delivery-note">
+    <div class="delivery-icon">🚚</div><div><strong>ডেলিভারি চার্জ নীতি</strong><p>নতুন কাস্টমারদের ডেলিভারি চার্জ অগ্রিম দিতে হবে। পুরোনো কাস্টমারদের ডেলিভারি চার্জ অগ্রিম দিতে হবে না।</p></div>
+  </section>
+</main>
+
+<footer class="footer"><div><strong id="footerShopName">আমার অনলাইন শপ</strong><p>আপনার আস্থার অনলাইন শপ</p></div><a id="footerPhone" href="#">ফোন: নম্বর সেট করুন</a><small>© <span id="year"></span> All rights reserved.</small></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="শপিং কার্ট">
+  <div class="drawer-head"><h2>আপনার কার্ট</h2><button id="closeCart" class="icon-button" aria-label="বন্ধ">×</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-bottom"><div class="total-line"><span>পণ্যের মোট</span><strong id="subtotal">৳০</strong></div><button class="checkout-btn" id="checkout">অর্ডার করতে এগিয়ে যান</button></div>
+</aside>
+
+<div class="modal-backdrop" id="checkoutBackdrop">
+  <section class="checkout-modal">
+    <div class="drawer-head"><h2>অর্ডার সম্পন্ন করুন</h2><button id="closeCheckout" class="icon-button" aria-label="বন্ধ">×</button></div>
+    <form id="orderForm">
+      <label>আপনার নাম<input name="name" required autocomplete="name" placeholder="সম্পূর্ণ নাম"></label>
+      <label>মোবাইল নম্বর<input name="phone" required type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+      <label>ডেলিভারি ঠিকানা<textarea name="address" required autocomplete="street-address" rows="3" placeholder="বাড়ি, রোড, এলাকা, জেলা"></textarea></label>
+      <label>কাস্টমার ধরন<select name="customerType" id="customerType"><option value="new">নতুন কাস্টমার — ডেলিভারি চার্জ অগ্রিম</option><option value="returning">পুরোনো কাস্টমার — অগ্রিম ডেলিভারি লাগবে না</option></select></label>
+      <label>অতিরিক্ত নোট (ঐচ্ছিক)<textarea name="note" rows="2" placeholder="সাইজ/রং/বিশেষ নির্দেশনা"></textarea></label>
+      <div class="order-breakdown" id="orderBreakdown"></div>
+      <button class="checkout-btn" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+      <p class="form-help">অর্ডার পাঠাতে দোকানের WhatsApp নম্বর config.js ফাইলে বসাতে হবে।</p>
+    </form>
+  </section>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="config.js"></script><script src="products.js"></script><script src="app.js"></script>
+</body></html>
