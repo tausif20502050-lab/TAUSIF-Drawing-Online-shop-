@@ -1,0 +1,81 @@
+TAUSIF Drawing Online Shop — সেটআপ গাইড
+===========================================
+
+এই প্যাকেজে ৩টি ওয়েবসাইট/নিরাপত্তা ফাইল এবং এই নির্দেশিকা আছে।
+ফাইলগুলো:
+1) index.html
+2) firestore.rules
+3) storage.rules
+4) SETUP_BN.txt
+
+গুরুত্বপূর্ণ:
+- Firebase config index.html-এ আপনার দেওয়া তথ্য দিয়ে বসানো আছে।
+- Google login ও Admin Panel চালু করতে নিচের সেটআপ সম্পূর্ণ করতে হবে।
+- "YOUR_ADMIN_GMAIL@gmail.com" লেখা জায়গায় আপনার নিজের Google/Gmail ঠিকানা বসাতে হবে।
+  এই পরিবর্তন করতে হবে:
+  a) index.html ফাইলে ADMIN_EMAIL লাইনে
+  b) firestore.rules ফাইলে
+  c) storage.rules ফাইলে
+  তিন জায়গাতেই একই Gmail লিখবেন।
+- আপনার Gmail পাসওয়ার্ড বা OTP কোনো ফাইলে/কারও সঙ্গে শেয়ার করবেন না।
+
+ধাপ ১ — Firebase Authentication:
+1. https://console.firebase.google.com/ খুলুন।
+2. tausif-drawing-online-shop প্রজেক্ট নির্বাচন করুন।
+3. Build > Authentication > Get started খুলুন।
+4. Sign-in method / Sign-in providers থেকে Google নির্বাচন করুন।
+5. Enable করুন, Support email নির্বাচন করুন, Save চাপুন।
+
+ধাপ ২ — Firestore Database:
+1. Build > Firestore Database খুলুন।
+2. Create database চাপুন।
+3. Production mode নির্বাচন করুন।
+4. Location নির্বাচন করে database তৈরি করুন।
+5. Rules ট্যাবে যান।
+6. এই প্যাকেজের firestore.rules-এর সম্পূর্ণ লেখা সেখানে বসিয়ে Publish চাপুন।
+7. Publish করার আগে YOUR_ADMIN_GMAIL@gmail.com-কে আপনার Gmail দিয়ে বদলাবেন।
+
+ধাপ ৩ — Storage:
+1. Build > Storage খুলুন।
+2. Get started চাপুন এবং নির্দেশনা অনুসরণ করে bucket তৈরি করুন।
+3. Rules ট্যাবে যান।
+4. storage.rules-এর সম্পূর্ণ লেখা বসিয়ে Publish চাপুন।
+5. এখানেও YOUR_ADMIN_GMAIL@gmail.com বদলে আপনার Gmail বসিয়ে Publish করুন।
+
+ধাপ ৪ — Firebase-এ ওয়েবসাইটের ডোমেইন অনুমোদন:
+1. Authentication > Settings > Authorized domains খুলুন।
+2. আপনার প্রকাশিত ওয়েবসাইটের ডোমেইন যোগ করুন।
+3. লোকাল ফাইল file:// দিয়ে চালালে Google popup login কাজ নাও করতে পারে।
+   GitHub Pages/অন্য hosting-এ প্রকাশের পর সাইটের ডোমেইন যোগ করুন।
+
+ধাপ ৫ — GitHub-এ ফাইল আপলোড:
+1. ZIP Extract করুন।
+2. GitHub Repository-এর Add file > Upload files খুলুন।
+3. চারটি ফাইল (index.html, firestore.rules, storage.rules, SETUP_BN.txt) আপলোড করুন।
+4. Commit changes চাপুন।
+5. Settings > Pages থেকে Deploy from a branch নির্বাচন করুন।
+6. Branch: main এবং folder: /(root) নির্বাচন করে Save করুন।
+7. প্রকাশিত URL খুলে পরীক্ষা করুন।
+
+Admin Panel:
+- ওয়েবসাইটের Admin Panel-এ Google দিয়ে লগইন করুন।
+- শুধু উপরের তিন জায়গায় নির্ধারিত Gmail-ই Admin হিসেবে কাজ করবে।
+- অন্য Gmail দিয়ে লগইন করলে পণ্য পরিবর্তন করা যাবে না।
+- পণ্য যোগ করার সময় নাম, দাম, ক্যাটাগরি ও ছবি দিন।
+- ছবি সর্বোচ্চ 5 MB এবং image format হতে হবে।
+
+অর্ডার:
+- ক্রেতা কার্টে পণ্য যোগ করে নাম, ফোন ও ঠিকানা দিয়ে অর্ডার পাঠাতে পারবে।
+- অর্ডার Firestore-এ জমা হবে এবং WhatsApp-এ দোকানের নম্বরে বার্তা খুলবে।
+- WhatsApp নম্বর ও ফোন নম্বর index.html-এ আছে। বদলাতে চাইলে SHOP_PHONE এবং SHOP_WHATSAPP মান বদলান।
+- নতুন কাস্টমারের ডেলিভারি চার্জ অগ্রিম দিতে হতে পারে—সাইটে নোটিশ দেখানো আছে।
+
+নিরাপত্তা:
+- Firebase config-এর apiKey ওয়েব অ্যাপের public config; এটি Gmail password নয়।
+- Admin নিরাপত্তা Firestore ও Storage Rules দিয়ে enforce হয়।
+- নিজের Gmail ঠিকানা প্রকাশ্যে কোথাও পোস্ট করবেন না।
+- Firebase project-এর billing/usage সীমা এবং hosting সেটিংস নিজে পরীক্ষা করুন।
+
+নোট:
+এই সাইটে পণ্যের তথ্য ও অর্ডার Firebase-এ রাখতে হবে। Firebase Authentication,
+Firestore ও Storage সক্রিয় না করলে কিছু ফিচার কাজ করবে না।

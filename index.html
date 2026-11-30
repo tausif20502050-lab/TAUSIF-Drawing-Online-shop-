@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAUSIF Drawing Online Shop</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--brand:#5b4bdb;--brand2:#8b5cf6;--bg:#f6f7fb;--line:#e7e9f0;--white:#fff;--good:#087443;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--brand);color:#fff;font-weight:650}button.secondary{background:#eef0ff;color:#3527a8}button.danger{background:#fff0ef;color:var(--bad)}button:disabled{opacity:.55;cursor:not-allowed}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.wrap{max-width:1160px;margin:auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:19px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:900}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:9px;font-size:14px}.nav a:hover{background:#f1f0ff}
+.hero{margin:24px auto;background:linear-gradient(120deg,#211b58,#5b4bdb 60%,#a78bfa);border-radius:24px;padding:42px;color:#fff;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(27px,4vw,44px);line-height:1.18;margin:0 0 12px}.hero p{color:#e8e5ff;max-width:620px}.hero-art{font-size:clamp(60px,10vw,110px);text-align:center;filter:drop-shadow(0 12px 20px #17104466)}
+.section{padding:18px 0 28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.section h2{margin:0;font-size:24px}.muted{color:var(--muted);font-size:14px}.notice{background:#fff8e8;border:1px solid #f4dfaa;color:#795400;padding:13px 15px;border-radius:13px;margin:18px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tools input,.tools select{max-width:260px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #d7dbe5;border-radius:10px;background:#fff;color:var(--ink)}label{font-size:13px;font-weight:650;display:block;margin:9px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column}.product img{width:100%;aspect-ratio:1.15;object-fit:cover;background:#f0f1f6}.placeholder{aspect-ratio:1.15;display:grid;place-items:center;background:linear-gradient(135deg,#f1efff,#f8f4ff);font-size:48px}.pbody{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.pbody h3{font-size:16px;margin:0}.price{font-weight:850;color:var(--brand);font-size:18px}.pbody button{margin-top:auto}
+footer{background:#171b2c;color:#e9eaf2;margin-top:35px;padding:30px 0}footer a{color:#d9d4ff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px 0}.hidden{display:none!important}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.status{font-size:13px;margin:10px 0;color:var(--muted)}.status.error{color:var(--bad)}.status.ok{color:var(--good)}.small{font-size:12px}.admin-product{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr;padding:28px}.hero-art{display:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}.wrap{padding:0 12px}.top{align-items:flex-start;flex-direction:column}.nav{gap:2px}.nav a{padding:6px}.pbody{padding:10px}.pbody h3{font-size:14px}.price{font-size:16px}.admin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><div class="logo" id="logoMark">TD</div><span>TAUSIF Drawing Online Shop</span></div>
+  <nav class="nav"><a href="#home">হোম</a><a href="#shop">শপ</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a><a href="#admin">অ্যাডমিন</a></nav>
+  <button class="secondary" id="cartOpen">কার্ট <span id="cartCount">0</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero" id="home"><div><p class="small">WELCOME TO OUR ONLINE SHOP</p><h1>পছন্দের পণ্য, সেরা দামে</h1><p>ঘর সাজানোর পণ্য, পোশাক ও পছন্দের নানা জিনিস—সব এক জায়গায়। পণ্য বেছে অর্ডার করুন সহজেই।</p><a href="#shop"><button>এখনই কেনাকাটা করুন</button></a></div><div class="hero-art">🛍️ ✨</div></section>
+<div class="notice"><b>ডেলিভারি সংক্রান্ত নোটিশ:</b> নতুন কাস্টমারের ক্ষেত্রে অর্ডার নিশ্চিত করতে ডেলিভারি চার্জ অগ্রিম দিতে হতে পারে। অর্ডারের পর বিস্তারিত জানতে আমাদের সঙ্গে যোগাযোগ করুন।</div>
+<section class="section" id="shop"><div class="section-head"><div><h2>আমাদের পণ্য</h2><div class="muted">অ্যাডমিন প্যানেল থেকে পণ্যের নাম, ছবি ও দাম যোগ করা যাবে।</div></div></div>
+<div class="tools"><input id="search" placeholder="পণ্যের নাম খুঁজুন..."><select id="categoryFilter"><option value="">সব ক্যাটাগরি</option></select></div>
+<div id="productGrid" class="grid"><p class="muted">পণ্য লোড হচ্ছে...</p></div>
+</section>
+<section class="section" id="about"><h2>আমাদের সম্পর্কে</h2><p class="muted">TAUSIF Drawing Online Shop-এ আপনাকে স্বাগতম। আপনার পছন্দের পণ্য সহজে বেছে নিয়ে অনলাইনে অর্ডার করতে পারবেন।</p></section>
+<section class="section" id="contact"><h2>যোগাযোগ</h2><p>ফোন / WhatsApp: <a href="tel:01705228156">01705-228156</a></p><a href="https://wa.me/8801705228156" target="_blank" rel="noopener"><button class="secondary">WhatsApp-এ যোগাযোগ</button></a></section>
+
+<section class="panel" id="admin">
+<div class="section-head"><div><h2>Admin Panel</h2><div class="muted">শুধু অনুমোদিত অ্যাডমিন Google অ্যাকাউন্ট দিয়ে পরিচালনা করতে পারবেন।</div></div><button id="googleLogin">Google দিয়ে লগইন</button></div>
+<div id="adminStatus" class="status">অ্যাডমিন ব্যবহারের জন্য Google দিয়ে লগইন করুন।</div>
+<div id="adminArea" class="hidden">
+  <div class="row" style="justify-content:space-between"><b id="adminEmail"></b><button class="secondary" id="logout">লগআউট</button></div>
+  <h3>নতুন পণ্য যোগ / সম্পাদনা</h3>
+  <input type="hidden" id="editId">
+  <div class="admin-grid">
+    <div><label>পণ্যের নাম</label><input id="pName" placeholder="যেমন: Hoodie"></div>
+    <div><label>দাম (৳)</label><input id="pPrice" type="number" min="0" placeholder="যেমন: 850"></div>
+    <div><label>ক্যাটাগরি</label><input id="pCategory" placeholder="যেমন: পোশাক"></div>
+    <div><label>পণ্যের ছবি</label><input id="pImage" type="file" accept="image/*"></div>
+  </div>
+  <label>বিস্তারিত (ঐচ্ছিক)</label><textarea id="pDescription" rows="2" placeholder="পণ্যের বিবরণ"></textarea>
+  <div class="row" style="margin-top:12px"><button id="saveProduct">পণ্য সেভ করুন</button><button class="secondary" id="cancelEdit">ফর্ম পরিষ্কার</button></div>
+  <div id="saveStatus" class="status"></div>
+  <h3>পণ্যের তালিকা</h3><div id="adminProducts"></div>
+  <h3>সাম্প্রতিক অর্ডার</h3><div id="adminOrders" class="muted">অর্ডার লোড হচ্ছে...</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><b>TAUSIF Drawing Online Shop</b><p class="small">© <span id="year"></span> TAUSIF Drawing Online Shop. All rights reserved.</p></div></footer>
+
+<div id="cartPanel" class="panel hidden" style="position:fixed;right:12px;top:85px;width:min(440px,calc(100% - 24px));max-height:82vh;overflow:auto;z-index:10;box-shadow:0 18px 55px #1113">
+<div class="section-head"><h2>তোমার কার্ট</h2><button class="secondary" id="cartClose">বন্ধ</button></div>
+<div id="cartItems"></div><p><b>মোট: ৳<span id="cartTotal">0</span></b></p>
+<h3>অর্ডারের তথ্য</h3><label>নাম</label><input id="buyerName" placeholder="তোমার নাম"><label>ফোন নম্বর</label><input id="buyerPhone" placeholder="01XXXXXXXXX"><label>সম্পূর্ণ ঠিকানা</label><textarea id="buyerAddress" rows="2" placeholder="বাসা, এলাকা, জেলা"></textarea>
+<p class="small muted">অর্ডার পাঠালে দোকানদার তোমার সঙ্গে যোগাযোগ করে ডেলিভারি চার্জ ও পেমেন্ট নিশ্চিত করবেন।</p>
+<button id="placeOrder" style="width:100%">অর্ডার পাঠাও</button><div id="orderStatus" class="status"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD0WaTE9C-uk0H4iElk4nec_ux-l1NAk_o",
+  authDomain: "tausif-drawing-online-shop.firebaseapp.com",
+  projectId: "tausif-drawing-online-shop",
+  storageBucket: "tausif-drawing-online-shop.firebasestorage.app",
+  messagingSenderId: "128532708477",
+  appId: "1:128532708477:web:b5d168d614ad769db90514",
+  measurementId: "G-1XH6YGT5S8"
+};
+// IMPORTANT: Set this to the exact Google email you authorize in the Firebase security rules.
+const ADMIN_EMAIL = "YOUR_ADMIN_GMAIL@gmail.com";
+const SHOP_PHONE = "01705-228156";
+const SHOP_WHATSAPP = "8801705228156";
+
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), storage=getStorage(app), provider=new GoogleAuthProvider();
+let products=[], cart=[];
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+function status(el,msg,type=""){el.textContent=msg;el.className="status "+type}
+function money(n){return Number(n||0).toLocaleString("en-BD")}
+function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isAdmin(user){return !!user && user.email===ADMIN_EMAIL && user.emailVerified}
+async function loadProducts(){
+  const snap=await getDocs(collection(db,"products")); products=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderProducts(); renderAdminProducts();
+}
+function renderProducts(){
+  const term=$("search").value.trim().toLowerCase(), cat=$("categoryFilter").value;
+  const cats=[...new Set(products.map(p=>p.category).filter(Boolean))];
+  $("categoryFilter").innerHTML='<option value="">সব ক্যাটাগরি</option>'+cats.map(c=>`<option>${escapeHtml(c)}</option>`).join("");
+  if(cat && !cats.includes(cat)) $("categoryFilter").value="";
+  const selected=$("categoryFilter").value;
+  const list=products.filter(p=>(!term||String(p.name||"").toLowerCase().includes(term))&&(!selected||p.category===selected));
+  $("productGrid").innerHTML=list.length?list.map(p=>`<article class="product">${p.imageUrl?`<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}">`:`<div class="placeholder">🛍️</div>`}<div class="pbody"><div class="muted">${escapeHtml(p.category||"পণ্য")}</div><h3>${escapeHtml(p.name||"নামহীন পণ্য")}</h3><div class="price">৳${money(p.price)}</div><div class="muted small">${escapeHtml(p.description||"")}</div><button data-add="${p.id}">কার্টে যোগ করুন</button></div></article>`).join(""):'<p class="muted">এখনো কোনো পণ্য যোগ করা হয়নি। অ্যাডমিন লগইন করে পণ্য যোগ করুন।</p>';
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add));
+}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);found?found.qty++:cart.push({...p,qty:1});renderCart();$("cartPanel").classList.remove("hidden")}
+function renderCart(){
+ $("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);
+ $("cartItems").innerHTML=cart.length?cart.map(p=>`<div class="cart-item"><div><b>${escapeHtml(p.name)}</b><div class="muted">৳${money(p.price)} × ${p.qty}</div></div><div class="row"><button class="secondary" data-minus="${p.id}">−</button><button class="secondary" data-plus="${p.id}">+</button><button class="danger" data-remove="${p.id}">×</button></div></div>`).join(""):'<p class="muted">কার্ট খালি।</p>';
+ $("cartTotal").textContent=money(cart.reduce((s,p)=>s+Number(p.price||0)*p.qty,0));
+ document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{let p=cart.find(x=>x.id===b.dataset.minus);if(p){p.qty--;if(p.qty<=0)cart=cart.filter(x=>x.id!==p.id);renderCart()}});
+ document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{let p=cart.find(x=>x.id===b.dataset.plus);if(p){p.qty++;renderCart()}});
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.remove);renderCart()});
+}
+function renderAdminProducts(){
+ if(!$("adminProducts"))return;
+ $("adminProducts").innerHTML=products.length?products.map(p=>`<div class="admin-product"><div><b>${escapeHtml(p.name)}</b><div class="muted small">৳${money(p.price)} · ${escapeHtml(p.category||"")}</div></div><div class="row"><button class="secondary" data-edit="${p.id}">এডিট</button><button class="danger" data-del="${p.id}">ডিলিট</button></div></div>`).join(""):'<p class="muted">কোনো পণ্য নেই।</p>';
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeProduct(b.dataset.del));
+}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$("editId").value=id;$("pName").value=p.name||"";$("pPrice").value=p.price||"";$("pCategory").value=p.category||"";$("pDescription").value=p.description||"";status($("saveStatus"),"এডিট করার তথ্য ফর্মে বসানো হয়েছে।")}
+async function removeProduct(id){if(!confirm("এই পণ্যটি ডিলিট করতে চাও?"))return;try{await deleteDoc(doc(db,"products",id));await loadProducts();status($("saveStatus"),"পণ্য ডিলিট হয়েছে।","ok")}catch(e){status($("saveStatus"),e.message,"error")}}
+function clearForm(){$("editId").value="";["pName","pPrice","pCategory","pDescription"].forEach(id=>$(id).value="");$("pImage").value=""}
+$("saveProduct").onclick=async()=>{
+ const user=auth.currentUser;if(!isAdmin(user)){status($("saveStatus"),"এই Gmail অ্যাডমিন হিসেবে অনুমোদিত নয়।","error");return}
+ const name=$("pName").value.trim(),price=Number($("pPrice").value),category=$("pCategory").value.trim();
+ if(!name||!Number.isFinite(price)||price<0){status($("saveStatus"),"পণ্যের নাম ও সঠিক দাম লিখুন।","error");return}
+ const btn=$("saveProduct");btn.disabled=true;status($("saveStatus"),"সেভ হচ্ছে...");
+ try{
+  const id=$("editId").value||null, file=$("pImage").files[0];let imageUrl=null,imagePath=null;
+  if(file){if(!file.type.startsWith("image/"))throw new Error("শুধু ছবির ফাইল আপলোড করুন।");if(file.size>5*1024*1024)throw new Error("ছবির আকার ৫ MB-এর কম হতে হবে।");imagePath=`products/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;const r=ref(storage,imagePath);await uploadBytes(r,file);imageUrl=await getDownloadURL(r)}
+  const data={name,price,category,description:$("pDescription").value.trim(),updatedAt:serverTimestamp()};
+  if(imageUrl){data.imageUrl=imageUrl;data.imagePath=imagePath}
+  if(id)await updateDoc(doc(db,"products",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"products"),data)}
+  clearForm();await loadProducts();status($("saveStatus"),"পণ্য সফলভাবে সেভ হয়েছে।","ok");
+ }catch(e){status($("saveStatus"),"সেভ করা যায়নি: "+e.message,"error")}finally{btn.disabled=false}
+};
+$("cancelEdit").onclick=clearForm;
+async function loadOrders(){
+ try{const snap=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc"),limit(20)));$("adminOrders").innerHTML=snap.empty?"এখনো কোনো অর্ডার নেই।":snap.docs.map(d=>{const o=d.data();return `<div class="admin-product"><div><b>${escapeHtml(o.customerName)}</b><div class="muted small">${escapeHtml(o.phone)} · ${escapeHtml(o.address)}</div><div class="small">${(o.items||[]).map(i=>escapeHtml(i.name)+" × "+i.qty).join(", ")} · মোট ৳${money(o.total)}</div></div></div>`}).join("")}catch(e){$("adminOrders").textContent="অর্ডার লোড হয়নি: "+e.message}
+}
+$("googleLogin").onclick=async()=>{try{await signInWithPopup(auth,provider)}catch(e){status($("adminStatus"),"লগইন হয়নি: "+e.message,"error")}};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ if(user&&isAdmin(user)){$("adminArea").classList.remove("hidden");$("adminEmail").textContent=user.email;$("googleLogin").classList.add("hidden");status($("adminStatus"),"অ্যাডমিন হিসেবে লগইন হয়েছে।","ok");await loadOrders();renderAdminProducts()}
+ else{$("adminArea").classList.add("hidden");$("googleLogin").classList.remove("hidden");status($("adminStatus"),user?`এই অ্যাকাউন্ট (${user.email}) অ্যাডমিন হিসেবে অনুমোদিত নয়।`:"অ্যাডমিন ব্যবহারের জন্য Google দিয়ে লগইন করুন।","error")}
+});
+$("search").oninput=renderProducts;$("categoryFilter").onchange=renderProducts;
+$("cartOpen").onclick=()=>$("cartPanel").classList.remove("hidden");$("cartClose").onclick=()=>$("cartPanel").classList.add("hidden");
+$("placeOrder").onclick=async()=>{
+ const name=$("buyerName").value.trim(),phone=$("buyerPhone").value.trim(),address=$("buyerAddress").value.trim();
+ if(!cart.length){status($("orderStatus"),"আগে কার্টে পণ্য যোগ করুন।","error");return}
+ if(!name||!phone||!address){status($("orderStatus"),"নাম, ফোন ও ঠিকানা পূরণ করুন।","error");return}
+ const items=cart.map(p=>({productId:p.id,name:p.name,price:Number(p.price),qty:p.qty})),total=items.reduce((s,p)=>s+p.price*p.qty,0);
+ const message=`নতুন অর্ডার%0Aনাম: ${encodeURIComponent(name)}%0Aফোন: ${encodeURIComponent(phone)}%0Aঠিকানা: ${encodeURIComponent(address)}%0Aপণ্য: ${encodeURIComponent(items.map(i=>i.name+" x "+i.qty).join(", "))}%0Aমোট: ৳${total}%0Aনতুন কাস্টমারের ক্ষেত্রে অগ্রিম ডেলিভারি চার্জ প্রযোজ্য হতে পারে।`;
+ try{await addDoc(collection(db,"orders"),{customerName:name,phone,address,items,total,status:"new",createdAt:serverTimestamp()});cart=[];renderCart();status($("orderStatus"),"অর্ডার রেকর্ড হয়েছে। WhatsApp-এ পাঠানো হচ্ছে...","ok");window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${message}`,"_blank")}catch(e){status($("orderStatus"),"অর্ডার পাঠানো যায়নি: "+e.message,"error")}
+};
+loadProducts().catch(e=>{$("productGrid").textContent="পণ্য লোড হয়নি। Firebase সেটআপ ও Firestore Rules পরীক্ষা করুন। "+e.message});
+</script>
+</body>
+</html>
